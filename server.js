@@ -2,6 +2,7 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const bodyParser = require('body-parser');
 
 // Load environment variables
 dotenv.config();
@@ -16,8 +17,15 @@ const users = require('./users');
 const authenticateToken = require('./middleware/auth');
 
 // Middleware
-app.use(express.json()); // Essential for parsing JSON bodies
-app.use(cors()); // Allow cross-origin requests
+app.use(cors({
+    origin: "*"
+})); // Allow cross-origin requests
+
+// Parse application/json
+app.use(bodyParser.json());
+
+// Parse application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: true }));
 
 // ------------------------------------------------------------------
 // 1. Login API
