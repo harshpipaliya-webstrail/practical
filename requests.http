@@ -1,0 +1,28 @@
+### 1. Login (Success)
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### 2. Login (Fail - Wrong Password)
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "wrongpassword"
+}
+
+### 3. Get User Profile (Success - Replace TOKEN with the token from Step 1)
+GET http://localhost:3000/api/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 4. Get Protected Data (No Token - Fail)
+GET http://localhost:3000/api/protected-data
+
+### 5. Get Protected Data (With Token - Success - Replace TOKEN)
+GET http://localhost:3000/api/protected-data
+Authorization: Bearer YOUR_TOKEN_HERE
